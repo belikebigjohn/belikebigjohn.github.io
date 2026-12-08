@@ -1,0 +1,8 @@
+Берёзовое окно
+
+Фон создан встроенным imagegen для этого сайта
+Он лежит в media/birch-window.png
+Аватар и текст не входят в изображение и остаются отдельными элементами страницы
+
+Prompt:
+Create a single photorealistic background image for a charming nostalgic personal website, portrait composition about 3:4. View from indoors looking out onto a real-looking summer birch grove, clear recognizable white birch trunks with dark markings and lush green foliage, gentle bright daylight. Sheer white translucent lace tulle curtains hang from the upper left and upper right corners, gathered to the sides with soft scalloped lace edges and natural fine fabric folds, framing a broad clear central opening. Cozy ordinary Russian dacha window atmosphere, slightly nostalgic early 2000s, authentic photographic texture, not luxury interior. No person, no avatar, no writing, no symbols, no furniture, no decorative objects, no logos. The forest must fill the central opening from top to bottom; no large window mullion or bars across center because a separate avatar will be overlaid in the center. Soft off-white edges and white tulle across the top corners, birches clearly visible behind. Natural color and detail, no neon, no illustration, no drawing. This is just the background, no interface or text.
