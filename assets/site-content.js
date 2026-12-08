@@ -1,7 +1,7 @@
 // Содержимое сайта. Все пути указаны относительно index.html
 window.SITE_CONTENT = {
-  // Замените путь, когда будет готов личный портрет. Используется на главной и /about/
-  portrait: "assets/media/github-avatar.jpg",
+  // Фото владельца. Используется на главной и /about/
+  portrait: "assets/media/avatar.jpg",
   guestbook: {
     snapshot: "assets/guestbook.json",
     discussion: "https://github.com/belikebigjohn/belikebigjohn.github.io/discussions/1"
