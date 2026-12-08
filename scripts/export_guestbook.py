@@ -72,11 +72,11 @@ def fetch_entries():
     return sorted(entries, key=lambda e: (e["createdAt"], e["id"]), reverse=True)
 
 
-def write_snapshot(entries, output=OUTPUT):
+def write_snapshot(entries, output=OUTPUT, force=False):
     snapshot = {"version": 1, "discussion": f"https://github.com/{REPO}/discussions/{NUMBER}", "entries": entries}
     if output.exists():
         old = json.loads(output.read_text(encoding="utf-8"))
-        if {k: v for k, v in old.items() if k != "generatedAt"} == snapshot:
+        if not force and {k: v for k, v in old.items() if k != "generatedAt"} == snapshot:
             return False
     snapshot["generatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -88,5 +88,5 @@ def write_snapshot(entries, output=OUTPUT):
 
 if __name__ == "__main__":
     entries = fetch_entries()
-    changed = write_snapshot(entries)
+    changed = write_snapshot(entries, force=os.environ.get("GUESTBOOK_FORCE_REFRESH") == "1")
     print(f"Visible guestbook entries: {len(entries)}; snapshot {'updated' if changed else 'unchanged'}")
