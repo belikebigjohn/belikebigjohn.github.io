@@ -1,6 +1,15 @@
 // Содержимое сайта. Все пути указаны относительно index.html
 window.SITE_CONTENT = {
+  // Замените путь, когда будет готов личный портрет. Используется на главной и /about/
   portrait: "assets/media/github-avatar.jpg",
+  guestbook: {
+    repo: "belikebigjohn/belikebigjohn.github.io",
+    repoId: "R_kgDOWLsAbQ",
+    category: "Announcements",
+    categoryId: "DIC_kwDOWLsAbc4DM_FU",
+    number: 1,
+    discussion: "https://github.com/belikebigjohn/belikebigjohn.github.io/discussions/1"
+  },
   // Только файлы, явно выбранные для публичной галереи
   gallery: [
     { id: "photo4", kind: "image", src: "assets/media/photo4.jpg", caption: "" }
