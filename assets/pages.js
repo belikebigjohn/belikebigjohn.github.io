@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
-const icon = name => `<svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-${name}"></use></svg>`;
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg?v=28fb012d534afab9#i-${name}"></use></svg>`;
 let lastScroll = 0, hidden = false;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let motionOff = reduced.matches;
@@ -79,6 +79,10 @@ if (portrait && typeof window.SITE_CONTENT?.portrait === 'string') {
   try {
     const raw = window.SITE_CONTENT.portrait;
     const url = new URL(/^(https?:|file:)/.test(raw) ? raw : '../' + raw, location.href);
-    if (['https:', 'http:', 'file:'].includes(url.protocol)) portrait.src = url.href;
+    if (['https:', 'http:', 'file:'].includes(url.protocol)) {
+      const candidate = new Image();
+      candidate.onload = () => portrait.src = candidate.src;
+      candidate.src = url.href;
+    }
   } catch { /* The built-in avatar remains available. */ }
 }

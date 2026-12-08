@@ -1,8 +1,8 @@
-import { Minesweeper, MODES } from './minesweeper-engine.mjs';
+import { Minesweeper, MODES } from './minesweeper-engine.mjs?v=bb7be63821c90b2a';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#mine-grid'), mode = $('#mine-mode'), status = $('#mine-status');
-const svg = name => name === 'flag' ? '<svg class="icon mine-flag" aria-hidden="true" viewBox="0 0 24 24"><path fill="#30352c" d="M5 2h3v20H5z"/><path fill="currentColor" d="M8 3h12v10H8z"/></svg>' : `<svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-${name}"></use></svg>`;
+const svg = name => name === 'flag' ? '<svg class="icon mine-flag" aria-hidden="true" viewBox="0 0 24 24"><path fill="#30352c" d="M5 2h3v20H5z"/><path fill="currentColor" d="M8 3h12v10H8z"/></svg>' : `<svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg?v=28fb012d534afab9#i-${name}"></use></svg>`;
 let game, flagMode = false, focusIndex = 0, longPress = null, suppressClick = null;
 let priorStatus = '', lastSeconds = -1;
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
