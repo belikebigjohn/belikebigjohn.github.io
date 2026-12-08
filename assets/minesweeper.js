@@ -2,9 +2,11 @@ import { Minesweeper, MODES } from './minesweeper-engine.mjs';
 
 const $ = selector => document.querySelector(selector);
 const grid = $('#mine-grid'), mode = $('#mine-mode'), status = $('#mine-status');
-const svg = name => `<svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-${name}"></use></svg>`;
+const svg = name => name === 'flag' ? '<svg class="icon mine-flag" aria-hidden="true" viewBox="0 0 24 24"><path fill="#30352c" d="M5 2h3v20H5z"/><path fill="currentColor" d="M8 3h12v10H8z"/></svg>' : `<svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg#i-${name}"></use></svg>`;
 let game, flagMode = false, focusIndex = 0, longPress = null, suppressClick = null;
 let priorStatus = '', lastSeconds = -1;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let revealOrigin=0;
 
 function displayTime(seconds) {
   return String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
@@ -41,10 +43,15 @@ function start() {
 function render() {
   const finished = game.status === 'lost' || game.status === 'won';
   [...grid.querySelectorAll('.mine-cell')].forEach((el, i) => {
+    const wasOpen=el.classList.contains('revealed');
     const c = game.cells[i], mineVisible = c.mine && finished;
     const wrong = finished && c.flag && !c.mine;
     const marker = mineVisible ? (game.status === 'won' ? 'flag' : 'mine') : c.flag ? 'flag' : null;
     el.className = 'mine-cell' + (c.open ? ' revealed' : '') + (mineVisible ? ' exposed' : '') + (wrong ? ' wrong-flag' : '') + (i === game.exploded ? ' exploded' : '');
+    if(c.open&&!wasOpen&&!motionPreference.matches&&!document.documentElement.classList.contains('motion-off')){
+      const distance=Math.max(Math.abs(i%game.cols-revealOrigin%game.cols),Math.abs(Math.floor(i/game.cols)-Math.floor(revealOrigin/game.cols)));
+      el.classList.add('just-revealed');el.style.setProperty('--reveal-delay',Math.min(120,distance*12)+'ms');
+    }
     el.dataset.value = c.open ? c.value : '';
     const html = marker ? svg(marker) : c.open && c.value ? String(c.value) : '';
     if (el.innerHTML !== html) el.innerHTML = html;
@@ -64,7 +71,7 @@ function render() {
   timer();
 }
 function act(index, flag = false) {
-  focusIndex = index;
+  focusIndex = index; revealOrigin=index;
   if (flag) game.flag(index);
   else if (game.cells[index]?.open) game.chord(index);
   else game.reveal(index);
@@ -129,27 +136,29 @@ function mineIcon(ctx, x, y, size, color) {
   for (const [a, b, w, h] of [[3, 3, 6, 6], [5, 0, 2, 12], [0, 5, 12, 2], [1, 1, 2, 2], [9, 1, 2, 2], [1, 9, 2, 2], [9, 9, 2, 2]]) ctx.fillRect(x + a * u, y + b * u, w * u, h * u);
   ctx.fillStyle = '#fff'; ctx.fillRect(x + 4 * u, y + 4 * u, 2 * u, 2 * u);
 }
-function exportWin() {
+async function exportWin() {
+  if (game.status !== 'won') return;
+  await document.fonts.load('16px "Ivan Pixel"');
   if (game.status !== 'won') return;
   const cell = 28, width = Math.max(540, game.cols * cell + 64), height = game.rows * cell + 210;
   const canvas = document.createElement('canvas'); canvas.width = width * 2; canvas.height = height * 2;
-  const ctx = canvas.getContext('2d'); ctx.scale(2, 2);
+  const ctx = canvas.getContext('2d'); ctx.scale(2, 2); ctx.imageSmoothingEnabled=false;
   ctx.fillStyle = '#efefe7'; ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = '#244ce7'; ctx.fillRect(0, 0, width, 43);
-  mineIcon(ctx, 22, 12, 20, '#fff');
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Tahoma, sans-serif'; ctx.fillText('Сапёр / поле пройдено', 55, 28);
-  ctx.fillStyle = '#172634'; ctx.font = 'bold 25px Tahoma, sans-serif'; ctx.fillText(game.label, 32, 85);
-  ctx.font = '17px Tahoma, sans-serif'; ctx.fillText(`${game.cols} × ${game.rows} / ${game.mines} мин / ${displayTime(game.elapsed)}`, 32, 114);
+  mineIcon(ctx, 22, 10, 24, '#fff');
+  ctx.fillStyle = '#fff'; ctx.font = '32px "Ivan Pixel", monospace'; ctx.fillText('Сапёр / поле пройдено', 55, 32);
+  ctx.fillStyle = '#172634'; ctx.font = '32px "Ivan Pixel", monospace'; ctx.fillText(game.label, 32, 85);
+  ctx.font = '16px "Ivan Pixel", monospace'; ctx.fillText(`${game.cols} × ${game.rows} / ${game.mines} мин / ${displayTime(game.elapsed)}`, 32, 114);
   const left = Math.floor((width - game.cols * cell) / 2), top = 140;
   const colors = ['#172634', '#174cc7', '#206d2b', '#c3292a', '#412d8a', '#8e3924', '#19676e', '#172634', '#5a5a5a'];
   game.cells.forEach((c, i) => {
     const x = left + (i % game.cols) * cell, y = top + Math.floor(i / game.cols) * cell;
     ctx.fillStyle = c.mine ? '#d9e8b6' : '#f8f8f1'; ctx.fillRect(x, y, cell, cell);
     ctx.strokeStyle = '#a4aaa0'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, cell - 1, cell - 1);
-    if (c.mine) mineIcon(ctx, x + 7, y + 7, 14, '#172634');
-    else if (c.value) { ctx.fillStyle = colors[c.value]; ctx.font = 'bold 19px Tahoma, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(c.value, x + cell / 2, y + 21); }
+    if(c.mine){ctx.fillStyle='#30352c';ctx.fillRect(x+8,y+5,2,18);ctx.fillStyle='#d32624';ctx.fillRect(x+10,y+5,11,9)}
+    else if (c.value) { ctx.fillStyle = colors[c.value]; ctx.font = '16px "Ivan Pixel", monospace'; ctx.textAlign = 'center'; ctx.fillText(c.value, x + cell / 2, y + 21); }
   });
-  ctx.textAlign = 'left'; ctx.fillStyle = '#33485d'; ctx.font = '14px Tahoma, sans-serif'; ctx.fillText('belikebigjohn.github.io', 32, height - 23);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#33485d'; ctx.font = '16px "Ivan Pixel", monospace'; ctx.fillText('belikebigjohn.github.io', 32, height - 23);
   canvas.toBlob(blob => {
     if (!blob) { status.textContent = 'Не удалось сохранить картинку. Попробуй ещё раз'; return; }
     const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -157,4 +166,5 @@ function exportWin() {
   }, 'image/png');
 }
 $('#mine-download').addEventListener('click', exportWin);
+grid.addEventListener('animationend',e=>{if(e.animationName==='reveal-cell')e.target.classList.remove('just-revealed')});
 start(); setInterval(timer, 250);

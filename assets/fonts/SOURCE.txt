@@ -1,0 +1,6 @@
+Ivan Pixel: local Latin/Cyrillic subset of GNU Unifont 16.0.04
+Original: https://unifoundry.com/pub/unifont/unifont-16.0.04/font-builds/unifont-16.0.04.otf
+Original SHA256: 0e3981ab552231b5a2a870f2b61741903a4bf25c23ef5aeb05fdced1b3c7af4d
+License: SIL Open Font License 1.1, retained in OFL-1.1.txt
+Modified: Unicode subset, WOFF2 conversion and renamed to Ivan Pixel with FontTools
+Glyph outlines and original copyright/license metadata retained
