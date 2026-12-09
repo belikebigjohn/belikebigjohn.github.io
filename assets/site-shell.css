@@ -24,11 +24,6 @@
  .navigation-bar .explorer-toolbar{padding:0 6px 3px}.navigation-bar .explorer-tool{min-height:36px}.navigation-bar #nav-back,.navigation-bar #nav-forward,.navigation-bar #nav-up,.navigation-bar .toolbar-divider{display:none}
  .address{display:none}.xp-menubar{flex-wrap:nowrap}.xp-menubar summary{padding:3px 6px;font-size:12px}
  .hero-main h1{font-size:clamp(42px,11vw,60px)}
- html:not(.motion-off) .scroll-story{height:auto;min-height:0}
- html:not(.motion-off) .story-stage{position:relative;height:auto;min-height:0;padding:28px 14px;gap:20px}
- html:not(.motion-off) .story-canvas{height:440px;min-height:440px;max-height:none;perspective:none}
- html:not(.motion-off) .story-card{height:100%;transform:none!important}
- html:not(.motion-off) .story-card:not(.active){visibility:hidden;pointer-events:none}
  .story-tabs{gap:4px;display:flex}.story-tab{min-height:44px;flex:1;padding:8px 4px}.story-tab .icon{display:none}.progress-rail{display:none}
 }
 
@@ -52,3 +47,14 @@
 @media(hover:hover){.math-presets button:hover{background:var(--surface)}.math-actions .toy-button:hover{background:var(--surface)}}
 @media(max-width:750px){.math-lab{height:calc(100% - 35px);grid-template-columns:1fr;grid-template-rows:minmax(120px,1fr) auto;padding:10px;gap:10px}.math-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.math-presets,.math-formula,.math-actions,#graph-hint,#graph-error{grid-column:1/-1}.math-presets{gap:4px;padding:2px}.math-presets button{min-height:40px;font-size:13px}.math-formula{min-height:44px;padding:0 10px;gap:8px}.math-formula input{min-height:42px;padding:6px 0}.math-slider{font-size:13px}.math-slider input{height:26px}.math-actions .toy-button{min-height:40px}#graph-hint,#graph-error{font-size:11px;line-height:1.3}}
 @media(prefers-reduced-motion:reduce){.math-presets button{transition:none}}
+
+/* Phone cards follow vertical scrolling, with the title and task bars left clear */
+@media(max-width:750px){
+ html:not(.motion-off) .scroll-story{height:275svh;min-height:1800px}
+ html:not(.motion-off) .story-stage{position:sticky;top:44px;height:calc(100svh - 94px);min-height:0;padding:18px 14px;gap:14px}
+ html:not(.motion-off) .story-head h2{font-size:clamp(23px,6vw,30px)}
+ html:not(.motion-off) .story-canvas{height:100%;min-height:0;max-height:440px;margin:0;perspective:1200px}
+ html:not(.motion-off) .story-card{height:100%}
+ html:not(.motion-off) .progress-rail{display:block;margin-top:8px}
+ .math-lab{overflow:auto;overscroll-behavior:auto}
+}
