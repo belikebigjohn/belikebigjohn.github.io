@@ -4,6 +4,6 @@
 Фотобудка: collage
 Фото соревнований: events
 Аватар: portrait
-Терминал: help, projects, about, contact, clear (на главной)
+Графики: graph.js и math-expression.mjs (на главной)
 
 Все списки независимы и задаются в assets/site-content.js
