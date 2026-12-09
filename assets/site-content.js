@@ -19,9 +19,5 @@ window.SITE_CONTENT = {
   // Фото соревнований открываются независимо от галереи и коллажа
   events: [
     { id: "kvantoriada", kind: "image", src: "assets/media/kvantoriada.jpg?v=40e506d8f5029766", caption: "Югорская Кванториада, битва роботов" }
-  ],
-  // Файлы музыки можно положить в assets/audio
-  // Пример: { src: "assets/audio/track.mp3", title: "Название", artist: "Исполнитель" }
-  tracks: [],
-  note: ""
+  ]
 };

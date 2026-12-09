@@ -16,3 +16,24 @@
 @media(prefers-reduced-motion:reduce){.site-sections a{transition:none}.site-sections a:hover{transform:none}}
 
 @media(max-width:370px){.xp-menubar .xp-menu-trigger{padding-inline:4px}}
+
+/* Compact navigation retains all four page destinations. */
+.client-about{margin-top:30px}.client-about h2{font-size:25px;line-height:1.3;margin:28px 0 12px}
+.project-terminal{height:calc(100% - 37px);display:flex;flex-direction:column;gap:12px;padding:18px;background:#152526;color:#d9f4dc;font:15px/1.5 'Courier New',monospace}
+.terminal-output{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere;scrollbar-color:#a6d9ac #152526}
+.terminal-output p{margin:0 0 10px}.terminal-output>div{margin-bottom:16px}.terminal-output a{color:#c4ed54;display:inline-block;min-height:36px}
+.terminal-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.terminal-form input{flex:1;min-width:50px;width:50px;background:#0d1d1e;border:1px solid #91b79a;color:#fff;padding:6px;min-height:44px;font:inherit}.terminal-form .toy-button{color:#172634;background:#d9f4dc;min-height:44px}
+.terminal-shortcuts{display:flex;gap:8px;flex-wrap:wrap}.terminal-shortcuts button{font:inherit;background:transparent;color:#c4ed54;border:1px solid #91b79a;padding:4px 8px;min-height:36px}.terminal-shortcuts button:hover{background:#294536}
+@media(max-width:750px){
+ .site-sections{grid-template-columns:1fr .85fr 1.65fr 1.1fr;gap:2px;padding:4px}.site-sections a{font-size:12px;padding:5px 2px;white-space:nowrap;min-height:44px;gap:0}.site-sections .icon{display:none}
+ .navigation-bar .explorer-toolbar{padding:0 6px 3px}.navigation-bar .explorer-tool{min-height:36px}.navigation-bar #nav-back,.navigation-bar #nav-forward,.navigation-bar #nav-up,.navigation-bar .toolbar-divider{display:none}
+ .address{display:none}.xp-menubar{flex-wrap:nowrap}.xp-menubar summary{padding:3px 6px;font-size:12px}
+ .hero-main h1{font-size:clamp(42px,11vw,60px)}
+ html:not(.motion-off) .scroll-story{height:auto;min-height:0}
+ html:not(.motion-off) .story-stage{position:relative;height:auto;min-height:0;padding:28px 14px;gap:20px}
+ html:not(.motion-off) .story-canvas{height:440px;min-height:440px;max-height:none;perspective:none}
+ html:not(.motion-off) .story-card{height:100%;transform:none!important}
+ html:not(.motion-off) .story-card:not(.active){visibility:hidden;pointer-events:none}
+ .story-tabs{gap:4px;display:flex}.story-tab{min-height:44px;flex:1;padding:8px 4px}.story-tab .icon{display:none}.progress-rail{display:none}
+ .project-terminal{padding:12px;font-size:14px}.terminal-form{gap:6px}.terminal-shortcuts{gap:6px}.terminal-shortcuts button{min-height:44px;padding:4px 6px}
+}

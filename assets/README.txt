@@ -4,7 +4,6 @@
 Фотобудка: collage
 Фото соревнований: events
 Аватар: portrait
-Музыка: tracks
-Заметка: note
+Терминал: help, projects, about, contact, clear (на главной)
 
 Все списки независимы и задаются в assets/site-content.js
