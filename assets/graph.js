@@ -64,7 +64,8 @@ $('#graph-save').addEventListener('click',()=>{
  const lines=[];let line='';for(const letter of 'y = '+appliedFormula){if(c.measureText(line+letter).width>width-24){lines.push(line);line=''}line+=letter}lines.push(line);
  png.width=canvas.width;png.height=canvas.height+Math.ceil((42+lines.length*15)*dpr);
  c.fillStyle='#15282e';c.fillRect(0,0,png.width,png.height);c.drawImage(canvas,0,0);c.scale(dpr,dpr);c.fillStyle='#d9eeee';c.font='12px '+uiFont;lines.forEach((text,row)=>c.fillText(text,12,height+18+row*15));
- c.fillStyle='#a1b9bd';c.fillText('A='+amplitude.value+'  k='+frequency.value+'  t='+time.toFixed(1),12,png.height/dpr-10);
+ c.fillStyle='#a1b9bd';c.fillText('A='+amplitude.value+'  k='+frequency.value+'  t='+time.toFixed(1),12,png.height/dpr-26);
+ c.font='11px '+uiFont;c.fillStyle='#8ca4a9';c.textAlign='right';c.fillText('ivan.page',width-12,png.height/dpr-10);
  const a=document.createElement('a');a.download='ivan-graph.png';a.href=png.toDataURL();a.click();
 });
 new ResizeObserver(resize).observe(canvas.parentElement);
