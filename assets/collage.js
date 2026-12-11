@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),dialog=$('#collage-editor'),preview=$('#collage-preview'),canvas=$('#collage-canvas');
 const W=800,H=600,MAX_PHOTOS=6,MAX_ITEMS=18;
 const colours={cream:'#f2e8d4',pink:'#f3dbe5',blue:'#dceaf0'};
-const stickerNames={star:'Звезда',heart:'Сердце',flower:'Ромашка',smile:'Смайлик',bolt:'Молния',tape:'Скотч'};
+const stickerNames={star:'Звезда',heart:'Сердце',flower:'Ромашка',smile:'Смайлик',bolt:'Молния',david:'Звезда Давида',sigma:'Сигма',tape:'Скотч'};
 let state={background:'cream',items:[]},selected=null,sequence=0,history=[],busy=false,drag=null,sliderDraft=null,opener=null,pageScroll=0;
 const snapshot=()=>({background:state.background,items:state.items.map(item=>({...item}))});
 function remember(before=snapshot()){history.push(before);if(history.length>30)history.shift()}
@@ -27,7 +27,14 @@ function sticker(c,kind){
  }else if(kind==='smile'){
   c.beginPath();c.arc(50,50,43,0,Math.PI*2);c.fillStyle='#f7d86b';c.fill();c.stroke();c.fillStyle='#263842';c.fillRect(33,34,7,10);c.fillRect(61,34,7,10);c.beginPath();c.arc(50,48,23,.18*Math.PI,.82*Math.PI);c.stroke();
  }else if(kind==='bolt'){
-  c.beginPath();c.moveTo(55,5);c.lineTo(22,54);c.lineTo(45,54);c.lineTo(36,95);c.lineTo(80,39);c.lineTo(56,39);c.lineTo(65,5);c.closePath();c.fillStyle='#b9da7a';c.fill();c.stroke();
+  c.beginPath();c.moveTo(55,5);c.lineTo(22,54);c.lineTo(45,54);c.lineTo(36,95);c.lineTo(80,39);c.lineTo(56,39);c.lineTo(65,5);c.closePath();c.fillStyle='#f9d965';c.fill();c.stroke();
+ }else if(kind==='david'){
+  c.strokeStyle='#315faf';c.lineWidth=7;c.fillStyle='#e7efff';
+  for(const flip of [false,true]){c.beginPath();c.moveTo(50,flip?93:7);c.lineTo(12,flip?28:72);c.lineTo(88,flip?28:72);c.closePath();c.fill();c.stroke()}
+  // Redraw both outlines so both triangles remain visible at their crossing
+  for(const flip of [false,true]){c.beginPath();c.moveTo(50,flip?93:7);c.lineTo(12,flip?28:72);c.lineTo(88,flip?28:72);c.closePath();c.stroke()}
+ }else if(kind==='sigma'){
+  c.beginPath();c.moveTo(78,15);c.lineTo(22,15);c.lineTo(48,50);c.lineTo(22,85);c.lineTo(78,85);c.lineTo(78,70);c.lineTo(47,70);c.lineTo(62,50);c.lineTo(47,30);c.lineTo(78,30);c.closePath();c.fillStyle='#cca6dc';c.fill();c.stroke();
  }else{
   c.beginPath();c.moveTo(4,28);c.lineTo(95,25);c.lineTo(91,37);c.lineTo(96,49);c.lineTo(91,64);c.lineTo(5,70);c.lineTo(9,57);c.lineTo(4,43);c.closePath();c.fillStyle='#e7b5c8';c.fill();c.strokeStyle='#ab8196';c.lineWidth=2;c.stroke();c.strokeStyle='#ffffff65';for(let x=14;x<90;x+=12){c.beginPath();c.moveTo(x,30);c.lineTo(x-3,64);c.stroke()}
  }
@@ -114,7 +121,7 @@ $('#collage-files').addEventListener('change',async event=>{
  if(added.length){remember();state.items.push(...added);selected=added.at(-1).id}
  busy=false;refresh();announce((added.length?'Добавлено фото: '+added.length:'Не удалось открыть фото')+(failures.length?' · Подойдут JPG, PNG, WebP или AVIF до 10 МБ':'')+(files.length>room?' · На листе помещается до 6 фото':''));
 });
-function save(){try{const png=document.createElement('canvas');png.width=1600;png.height=1200;const c=png.getContext('2d');c.scale(2,2);drawScene(c);const a=document.createElement('a');a.download='my-collage.png';a.href=png.toDataURL();a.click();announce('Коллаж сохранён')}catch{announce('Не получилось сохранить, попробуй убрать последнее фото')}}
+function save(){try{const png=document.createElement('canvas');png.width=1600;png.height=1200;const c=png.getContext('2d');c.scale(2,2);drawScene(c);const signature='blackwithjohn.github.io';c.font='11px '+getComputedStyle(canvas).fontFamily;const labelWidth=c.measureText(signature).width;c.globalAlpha=.88;c.fillStyle=colours[state.background];c.fillRect(W-labelWidth-22,H-27,labelWidth+14,21);c.globalAlpha=1;c.fillStyle='#455a61';c.textAlign='right';c.fillText(signature,W-12,H-12);const a=document.createElement('a');a.download='my-collage.png';a.href=png.toDataURL();a.click();announce('Коллаж сохранён')}catch{announce('Не получилось сохранить, попробуй убрать последнее фото')}}
 $('#collage-save').addEventListener('click',save);$('#collage-preview-save').addEventListener('click',save);
 function openEditor(event){opener=event.currentTarget;pageScroll=scrollY;dialog.showModal();document.documentElement.classList.add('collage-editing');refresh()}
 $('#collage-open').addEventListener('click',openEditor);$('#collage-preview-open').addEventListener('click',openEditor);

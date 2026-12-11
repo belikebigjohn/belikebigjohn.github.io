@@ -18,6 +18,7 @@ on:
       - 'about/**'
       - 'book/**'
       - 'minesweeper/**'
+      - 'life/**'
       - 'assets/**'
 permissions:
   contents: write
@@ -47,7 +48,7 @@ jobs:
       - name: Save updated snapshot
         id: save
         run: |
-          git add -- assets/guestbook.json index.html about/index.html book/index.html minesweeper/index.html 'assets/*.css' 'assets/*.js' 'assets/*.mjs' 'assets/icons/*.svg'
+          git add -- assets/guestbook.json index.html about/index.html book/index.html minesweeper/index.html life/index.html 'assets/*.css' 'assets/*.js' 'assets/*.mjs' 'assets/icons/*.svg'
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0

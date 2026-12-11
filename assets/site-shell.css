@@ -86,3 +86,5 @@ html.collage-editing{overflow:hidden}
 @media(max-width:750px){.collage-workshop{height:calc(100% - 35px);padding:10px;gap:8px}.collage-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}.collage-editor-layout{grid-template-columns:1fr}.collage-art-area{padding:14px;gap:10px}.collage-controls{border-left:0;border-top:1px solid var(--border);padding:14px;gap:13px}.collage-dialog-title{font-size:13px}.collage-dialog .toy-button{min-height:44px}.collage-stickers button{min-height:44px}.collage-backgrounds button{min-height:40px}.collage-dialog .window-control{min-height:34px}.collage-preview-actions .toy-button{font-size:13px;padding:7px 10px}}
 
 @media(max-width:750px){.collage-editor-layout{display:flex;flex-direction:column;height:calc(100dvh - 100px);min-height:0}.collage-art-area{flex:none;width:100%;padding:12px;gap:7px}.collage-art-area>p{font-size:12px}.collage-controls{flex:1;min-height:0;width:100%;overflow:auto;overscroll-behavior:contain}.collage-dialog{overflow:hidden}.collage-status{min-height:38px;max-height:58px;overflow:auto}}
+
+.collage-stickers{grid-template-columns:repeat(4,1fr)}.collage-stickers canvas{max-width:34px}

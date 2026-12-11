@@ -49,7 +49,7 @@ const palettes = [
   { desk: '#a5bec8', paper: '#f0f0e5', surface: '#fffef6', main: '#244ce7', 'main-dark': '#1738a1', accent: '#c4ed54', soft: '#e0e9cb', border: '#617781' },
   { desk: '#bcbdab', paper: '#f5eee4', surface: '#fffaf2', main: '#1b51b1', 'main-dark': '#174080', accent: '#ffb255', soft: '#edddc5', border: '#7d7160' }
 ];
-let theme = document.body.dataset.page === 'book' ? 1 : document.body.dataset.page === 'minesweeper' ? 2 : 0;
+let theme = ['book','life'].includes(document.body.dataset.page) ? 1 : document.body.dataset.page === 'minesweeper' ? 2 : 0;
 function setTheme() {
   const palette = palettes[theme];
   Object.entries(palette).forEach(([name, value]) => document.documentElement.style.setProperty('--' + name, value));
