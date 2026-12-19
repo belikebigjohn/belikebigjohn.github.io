@@ -3,7 +3,7 @@
 <title>3D-модели / ivan.page</title><meta name="description" content="Мои работы в 3D-моделировании и 3D-печати"><meta name="theme-color" content="#bdacc8">
 <link rel="stylesheet" href="../assets/pages.css?v=12841d41cd188fb1"><link rel="stylesheet" href="../assets/site-shell.css?v=fc9f0a5317ae8ba3">
 
-<link rel="stylesheet" href="../assets/models.css?v=a2638338aa01c0be">
+<link rel="stylesheet" href="../assets/models.css?v=e9444a23018de7a1">
 <link rel="icon" href="../assets/icons/favicon.svg?v=c806460efff2f97d" type="image/svg+xml">
 
 </head><body data-page="models"><a class="skip" href="#main">К содержимому</a>
@@ -19,34 +19,27 @@
     <header class="model-workbench-title"><span>3D-мастерская</span></header>
     <div class="model-workbench-body">
       <aside class="model-toolbox" aria-label="Инструменты">
-        <h2>Инструменты</h2>
         <div class="model-tools" role="group" aria-label="Режим работы">
-          <button type="button" class="model-tool" data-model-tool="view" aria-pressed="true" title="Просмотр" disabled><span class="model-tool-icon" aria-hidden="true">↖</span><span>Выбор</span></button>
-          <button type="button" class="model-tool" data-model-tool="pencil" aria-pressed="false" title="Карандаш" disabled><span class="model-tool-icon" aria-hidden="true">✎</span><span>Карандаш</span></button>
-          <button type="button" class="model-tool" data-model-tool="brush" aria-pressed="false" title="Кисть" disabled><span class="model-tool-icon tool-brush" aria-hidden="true"></span><span>Кисть</span></button>
-          <button type="button" class="model-tool" data-model-tool="eraser" aria-pressed="false" title="Ластик" disabled><span class="model-tool-icon tool-eraser" aria-hidden="true"></span><span>Ластик</span></button>
+          <button type="button" class="model-tool" data-model-tool="view" aria-label="Выбор" aria-pressed="true" title="Выбор" disabled><span class="model-tool-icon" aria-hidden="true">↖</span></button>
+          <button type="button" class="model-tool" data-model-tool="frame" aria-label="Выделение рамкой" aria-pressed="false" title="Выделение рамкой" disabled><span class="model-tool-icon" aria-hidden="true">⬚</span></button>
+          <button type="button" class="model-tool" data-model-tool="eraser" aria-label="Ластик" aria-pressed="false" title="Ластик" disabled><span class="model-tool-icon tool-eraser" aria-hidden="true"></span></button>
+          <button type="button" class="model-tool" data-model-tool="fill" aria-label="Заливка слоя" aria-pressed="false" title="Заливка слоя" disabled><span class="model-tool-icon" aria-hidden="true">◩</span></button>
+          <button type="button" class="model-tool" data-model-tool="picker" aria-label="Пипетка" aria-pressed="false" title="Пипетка" disabled><span class="model-tool-icon tool-picker" aria-hidden="true"></span></button>
+          <button type="button" class="model-tool" data-model-tool="zoom" aria-label="Лупа" aria-pressed="false" title="Лупа" disabled><span class="model-tool-icon tool-zoom" aria-hidden="true"></span></button>
+          <button type="button" class="model-tool" data-model-tool="pencil" aria-label="Карандаш" aria-pressed="false" title="Карандаш" disabled><span class="model-tool-icon" aria-hidden="true">✎</span></button>
+          <button type="button" class="model-tool" data-model-tool="brush" aria-label="Кисть" aria-pressed="false" title="Кисть" disabled><span class="model-tool-icon tool-brush" aria-hidden="true"></span></button>
+          <button type="button" class="model-tool" data-model-tool="spray" aria-label="Распылитель" aria-pressed="false" title="Распылитель" disabled><span class="model-tool-icon" aria-hidden="true">⁙</span></button>
+          <button type="button" class="model-tool" data-model-tool="text" aria-label="Текст" aria-pressed="false" title="Текст" disabled><span class="model-tool-icon" aria-hidden="true">A</span></button>
+          <button type="button" class="model-tool" data-model-tool="line" aria-label="Линия" aria-pressed="false" title="Линия" disabled><span class="model-tool-icon" aria-hidden="true">╲</span></button>
+          <button type="button" class="model-tool" data-model-tool="curve" aria-label="Кривая" aria-pressed="false" title="Кривая" disabled><span class="model-tool-icon" aria-hidden="true">∿</span></button>
+          <button type="button" class="model-tool" data-model-tool="rect" aria-label="Прямоугольник" aria-pressed="false" title="Прямоугольник" disabled><span class="model-tool-icon" aria-hidden="true">□</span></button>
+          <button type="button" class="model-tool" data-model-tool="polygon" aria-label="Многоугольник" aria-pressed="false" title="Многоугольник" disabled><span class="model-tool-icon" aria-hidden="true">⬠</span></button>
+          <button type="button" class="model-tool" data-model-tool="ellipse" aria-label="Овал" aria-pressed="false" title="Овал" disabled><span class="model-tool-icon" aria-hidden="true">○</span></button>
+          <button type="button" class="model-tool" data-model-tool="rounded" aria-label="Скруглённый прямоугольник" aria-pressed="false" title="Скруглённый прямоугольник" disabled><span class="model-tool-icon" aria-hidden="true">▢</span></button>
         </div>
         <div class="model-tool-size" aria-label="Размер инструмента"><span>Размер</span><div class="model-size-options"><button type="button" data-model-size="1" aria-label="Тонкая линия" aria-pressed="true" disabled><i style="--line:2px"></i></button><button type="button" data-model-size="2" aria-label="Средняя линия" aria-pressed="false" disabled><i style="--line:5px"></i></button><button type="button" data-model-size="3" aria-label="Толстая линия" aria-pressed="false" disabled><i style="--line:9px"></i></button></div></div>
-        <h2 class="model-color-heading">Цвета</h2>
-      <div class="model-color-picker" aria-label="Цвет рисования">
-        <div class="model-current-color" id="model-current-color" style="--current-color:#172634" aria-hidden="true"></div>
-        <div class="model-palette" role="group" aria-label="Палитра">
-          <button type="button" data-model-color="#172634" style="--swatch:#172634" aria-label="Чёрный" aria-pressed="true" disabled></button>
-          <button type="button" data-model-color="#ffffff" style="--swatch:#ffffff" aria-label="Белый" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#a3a6a7" style="--swatch:#a3a6a7" aria-label="Серый" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#c83b42" style="--swatch:#c83b42" aria-label="Красный" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#ef9b36" style="--swatch:#ef9b36" aria-label="Оранжевый" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#efcf41" style="--swatch:#efcf41" aria-label="Жёлтый" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#8abf43" style="--swatch:#8abf43" aria-label="Зелёный" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#168f8e" style="--swatch:#168f8e" aria-label="Бирюзовый" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#244ce7" style="--swatch:#244ce7" aria-label="Синий" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#8e60b0" style="--swatch:#8e60b0" aria-label="Фиолетовый" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#f6a4c4" style="--swatch:#f6a4c4" aria-label="Розовый" aria-pressed="false" disabled></button>
-          <button type="button" data-model-color="#815739" style="--swatch:#815739" aria-label="Коричневый" aria-pressed="false" disabled></button>
-        </div>
-      </div>
       </aside>
-      <div class="model-workspace">
+      <div class="model-workspace" tabindex="0" aria-label="Рабочая область с моделями">
         <section class="model-grid" aria-label="Мои 3D-модели">
           <article class="model-card">
             <div class="model-artboard">
@@ -82,6 +75,36 @@
       </aside>
     </div>
     <footer class="model-workbench-footer">
+      <div class="model-color-picker" aria-label="Цвет рисования">
+        <div class="model-current-color" id="model-current-color" style="--current-color:#172634" aria-hidden="true"></div>
+        <div class="model-palette" role="group" aria-label="Палитра">
+          <button type="button" data-model-color="#172634" style="--swatch:#172634" aria-label="Чёрный" aria-pressed="true" disabled></button>
+          <button type="button" data-model-color="#ffffff" style="--swatch:#ffffff" aria-label="Белый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#a3a6a7" style="--swatch:#a3a6a7" aria-label="Серый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#c83b42" style="--swatch:#c83b42" aria-label="Красный" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#ef9b36" style="--swatch:#ef9b36" aria-label="Оранжевый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#efcf41" style="--swatch:#efcf41" aria-label="Жёлтый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#8abf43" style="--swatch:#8abf43" aria-label="Зелёный" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#168f8e" style="--swatch:#168f8e" aria-label="Бирюзовый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#244ce7" style="--swatch:#244ce7" aria-label="Синий" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#8e60b0" style="--swatch:#8e60b0" aria-label="Фиолетовый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#f6a4c4" style="--swatch:#f6a4c4" aria-label="Розовый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#815739" style="--swatch:#815739" aria-label="Коричневый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#434c58" style="--swatch:#434c58" aria-label="Графитовый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#e5dfd1" style="--swatch:#e5dfd1" aria-label="Слоновая кость" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#802539" style="--swatch:#802539" aria-label="Бордовый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#cf673c" style="--swatch:#cf673c" aria-label="Терракотовый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#a9843f" style="--swatch:#a9843f" aria-label="Охра" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#faf3a4" style="--swatch:#faf3a4" aria-label="Светло-жёлтый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#355e37" style="--swatch:#355e37" aria-label="Тёмно-зелёный" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#83cdbd" style="--swatch:#83cdbd" aria-label="Мятный" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#344a80" style="--swatch:#344a80" aria-label="Тёмно-синий" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#91b5e5" style="--swatch:#91b5e5" aria-label="Голубой" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#bc93d3" style="--swatch:#bc93d3" aria-label="Сиреневый" aria-pressed="false" disabled></button>
+          <button type="button" data-model-color="#b3806c" style="--swatch:#b3806c" aria-label="Песочный" aria-pressed="false" disabled></button>
+        </div>
+      </div>
+      <label class="model-text-option" id="model-text-option" hidden>Текст <input type="text" id="model-drawing-text" maxlength="60" placeholder="Надпись"></label>
       <p class="model-workbench-status" id="model-workbench-status" role="status">Выбор · открой рендер в полном размере</p>
     </footer>
   </section>
@@ -89,5 +112,5 @@
 <footer class="window-status"><span>C:\Ivan\3D-модели</span><span>Личная страница</span></footer></div>
 <div class="taskbar" aria-label="Панель страницы"><a class="start-button" href="../"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg?v=28fb012d534afab9#i-layout"></use></svg>ivan.page</a><button class="task-button" id="task-window" aria-label="Свернуть или восстановить окно"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg?v=28fb012d534afab9#i-layout"></use></svg><span>3D-модели</span></button><div class="task-spacer"></div><button class="task-control" data-action="themes" aria-label="Сменить цветовую тему"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg?v=28fb012d534afab9#i-layout"></use></svg><span>Тема</span></button><button class="task-control" id="motion" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="../assets/icons/sprite.svg?v=28fb012d534afab9#i-pause"></use></svg><span>Движение</span></button><time class="clock" id="clock" aria-label="Текущее время"></time></div>
 <script src="../assets/site-content.js?v=72d25e273a15f729"></script><script src="../assets/pages.js?v=2b5e5ae90572b1b6" defer></script>
-<script src="../assets/models.js?v=5455f81678d104af" defer></script>
+<script src="../assets/models.js?v=a14b77a2570ff367" defer></script>
 </body></html>
