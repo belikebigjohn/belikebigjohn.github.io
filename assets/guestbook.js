@@ -34,7 +34,7 @@ function paginate(){
  }
  const matching=pages.findIndex(p=>p.entry.id===pageAnchor&&(p.text===oldText||p.text.includes(oldText.slice(0,12))));if(matching>=0)currentPage=matching;renderPage();
 }
-function queueLayout(){if(layoutPending)return;layoutPending=true;requestAnimationFrame(()=>{layoutPending=false;paginate()})}
+function queueLayout(){if(layoutPending||!fingerprint)return;layoutPending=true;requestAnimationFrame(()=>{layoutPending=false;paginate()})}
 function turnPage(direction,focus=false){const destination=currentPage+direction;if(destination<0||destination>=pages.length)return;currentPage=destination;renderPage();if(focus)content.focus({preventScroll:true})}
 previous.addEventListener('click',()=>turnPage(-1,true));next.addEventListener('click',()=>turnPage(1,true));
 content.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();turnPage(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();turnPage(-1)}});
@@ -45,7 +45,7 @@ async function loadEntries(){
   const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error('Snapshot not available');
   const data=await response.json();if(data.version!==1||!Array.isArray(data.entries))throw Error('Invalid snapshot');
   const valid=data.entries.filter(e=>e&&typeof e.id==='string'&&typeof e.text==='string'&&typeof e.author==='string'&&typeof e.createdAt==='string'),nextFingerprint=JSON.stringify(valid);
-  if(fingerprint!==nextFingerprint){entries=valid;fingerprint=nextFingerprint;await document.fonts.ready;paginate()}status.hidden=true;
+  if(fingerprint!==nextFingerprint){entries=valid;await document.fonts.ready;paginate();fingerprint=nextFingerprint}status.hidden=true;
  }catch{
   status.textContent='Не получилось обновить записи';status.hidden=false;retry.hidden=false;
   if(!fingerprint){const error=document.createElement('p');error.className='book-empty';error.textContent='Не получилось открыть записи';content.replaceChildren(error)}
